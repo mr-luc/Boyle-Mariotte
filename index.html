@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boyle-Mariotte Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Boyle-Mariotte Simulator</h1>
+    <p class="subtitle">
+      Das Gesetz von Boyle-Mariotte: Bei konstanter Temperatur ist das Produkt
+      aus Druck und Volumen eines idealen Gases konstant.
+    </p>
+    <div class="formula">p · V = const &nbsp;|&nbsp; p₁ · V₁ = p₂ · V₂</div>
+  </header>
+
+  <main>
+    <!-- Cylinder visualisation -->
+    <section class="viz-section">
+      <div class="cylinder-wrapper">
+        <div class="cylinder">
+          <div class="gas" id="gasVolume"></div>
+          <div class="piston" id="piston">
+            <div class="piston-rod"></div>
+          </div>
+          <div class="cylinder-cap bottom"></div>
+        </div>
+        <div class="cylinder-label" id="cylinderLabel">V = 5.0 L</div>
+
+        <!-- Pressure arrows -->
+        <div class="pressure-indicator" id="pressureIndicator">
+          <div class="arrows" id="pressureArrows"></div>
+          <div class="pressure-label" id="pressureLabel">p = 1.00 bar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-section">
+      <div class="control-group">
+        <label for="volumeSlider">
+          Volumen
+          <span class="value-badge" id="volumeValue">5.0 L</span>
+        </label>
+        <input
+          type="range"
+          id="volumeSlider"
+          min="1"
+          max="10"
+          step="0.1"
+          value="5"
+        />
+        <div class="range-labels"><span>1 L</span><span>10 L</span></div>
+      </div>
+
+      <div class="result-box">
+        <div class="result-row">
+          <span class="result-icon">🌡️</span>
+          <span class="result-label">Temperatur</span>
+          <span class="result-value" id="tempDisplay">konstant (T = 293 K)</span>
+        </div>
+        <div class="result-row">
+          <span class="result-icon">📦</span>
+          <span class="result-label">Volumen V</span>
+          <span class="result-value" id="volDisplay">5.00 L</span>
+        </div>
+        <div class="result-row highlight">
+          <span class="result-icon">⬆️</span>
+          <span class="result-label">Druck p</span>
+          <span class="result-value" id="pressDisplay">1.00 bar</span>
+        </div>
+        <div class="result-row constant">
+          <span class="result-icon">🔒</span>
+          <span class="result-label">p · V</span>
+          <span class="result-value" id="pvDisplay">5.00 bar·L</span>
+        </div>
+      </div>
+
+      <!-- Initial state setter -->
+      <div class="init-section">
+        <h3>Anfangszustand setzen (p₁ · V₁)</h3>
+        <div class="init-inputs">
+          <label>
+            p₁ (bar)
+            <input type="number" id="p1Input" value="1.0" min="0.1" max="10" step="0.1" />
+          </label>
+          <label>
+            V₁ (L)
+            <input type="number" id="v1Input" value="5.0" min="0.1" max="10" step="0.1" />
+          </label>
+          <button id="setStateBtn">Zustand übernehmen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PV Diagram -->
+    <section class="diagram-section">
+      <h2>p-V Diagramm (Isotherme)</h2>
+      <canvas id="pvCanvas" width="520" height="340"></canvas>
+    </section>
+
+    <!-- Info box -->
+    <section class="info-section">
+      <h2>Hintergrund</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Das Gesetz</h3>
+          <p>
+            Robert Boyle (1662) und Edme Mariotte (1676) entdeckten unabhängig
+            voneinander: Hält man die <strong>Temperatur</strong> eines idealen
+            Gases konstant (<em>isotherme Zustandsänderung</em>), so ist das
+            Produkt aus Druck und Volumen konstant.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Formel</h3>
+          <p>
+            <code>p · V = const</code><br />
+            bzw. für zwei Zustände:<br />
+            <code>p₁ · V₁ = p₂ · V₂</code>
+          </p>
+          <p>
+            Im p-V-Diagramm ergibt sich eine <strong>Hyperbel</strong>
+            (Isotherme).
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Alltag</h3>
+          <ul>
+            <li>Fahrradpumpe: Volumen ↓ → Druck ↑</li>
+            <li>Tauchen: Aufstieg → Volumen der Lungen ↑</li>
+            <li>Sprühdosen: Volumen ↓ → Gasdruck treibt Flüssigkeit aus</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Boyle-Mariotte Simulator &mdash; Ideales Gasgesetz (isotherme Zustandsänderung)</p>
+  </footer>
+
+  <script src="simulator.js"></script>
+</body>
+</html>
