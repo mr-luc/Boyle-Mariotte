@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbeitsblatt – Gesetz von Boyle-Mariotte</title>
+  <style>
+    /* ── Screen & Print Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #2563eb;
+      --light:  #eff6ff;
+      --border: #cbd5e1;
+      --text:   #1e293b;
+      --muted:  #64748b;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* ── Header ── */
+    .sheet-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sheet-header .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .sheet-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .sheet-header .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* ── Student info ── */
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 2rem;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.8rem;
+      font-size: 0.9rem;
+    }
+
+    .info-field {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-field span { color: var(--muted); white-space: nowrap; }
+
+    .info-field .line {
+      flex: 1;
+      border-bottom: 1px solid #94a3b8;
+      min-width: 80px;
+      height: 1.4em;
+    }
+
+    /* ── Sections ── */
+    section { margin-bottom: 2rem; }
+
+    section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    section h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+
+    /* ── Info box ── */
+    .info-box {
+      background: var(--light);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .info-box .formula {
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    /* ── Task boxes ── */
+    .task {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .task-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── Answer lines ── */
+    .answer-line {
+      border-bottom: 1px solid #94a3b8;
+      min-height: 1.8em;
+      margin: 0.5rem 0;
+    }
+
+    .answer-lines-2 .answer-line { display: block; }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+
+    th {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 0.75rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: center;
+    }
+
+    td.write { background: #f8fafc; min-width: 90px; }
+
+    tr:nth-child(even) td { background: #f1f5f9; }
+    tr:nth-child(even) td.write { background: #e8f0fe; }
+
+    /* ── Calculation boxes ── */
+    .calc-box {
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      background: #fafafa;
+      padding: 1rem 1.2rem;
+      min-height: 80px;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ── Multiple choice ── */
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .mc-box {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #94a3b8;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ── Simulator link banner ── */
+    .sim-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    .sim-banner .icon { font-size: 1.2rem; }
+
+    .sim-banner a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .sim-banner a:hover { text-decoration: underline; }
+
+    /* ── Tip box ── */
+    .tip {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 0.6rem 0.9rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.85rem;
+      color: #713f12;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    /* ── Back link (screen only) ── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    /* ── Print styles ── */
+    @media print {
+      body { background: #fff; }
+
+      .page {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 1.5cm 2cm;
+        max-width: none;
+      }
+
+      .back-link,
+      .no-print { display: none; }
+
+      section { page-break-inside: avoid; }
+
+      a { color: inherit; text-decoration: none; }
+      .sim-banner a::after { content: " (index.html)"; font-weight: normal; }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 1.2rem; margin: 0.5rem; }
+      .student-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <a class="back-link no-print" href="index.html">← Zurück zum Simulator</a>
+
+    <!-- ── Sheet header ── -->
+    <div class="sheet-header">
+      <div class="meta">
+        <span>Physik &mdash; Klasse 9</span>
+        <span>Isotherme Zustandsänderung</span>
+      </div>
+      <h1>Gesetz von Boyle-Mariotte</h1>
+      <p class="subtitle">Arbeitsblatt mit interaktivem Simulator</p>
+    </div>
+
+    <!-- ── Student info ── -->
+    <div class="student-info">
+      <div class="info-field"><span>Name:</span><div class="line"></div></div>
+      <div class="info-field"><span>Klasse:</span><div class="line"></div></div>
+      <div class="info-field"><span>Datum:</span><div class="line"></div></div>
+      <div class="info-field"><span>Note:</span><div class="line"></div></div>
+    </div>
+
+    <!-- ══ 1. Grundlagen ══ -->
+    <section>
+      <h2>1 &nbsp;Grundlagen</h2>
+
+      <div class="info-box">
+        <strong>Das Gesetz von Boyle-Mariotte</strong> (1662 / 1676): Bei konstanter
+        Temperatur (<em>isotherm</em>) ist das Produkt aus Druck und Volumen eines
+        idealen Gases konstant.
+        <span class="formula">p · V = const &nbsp;&nbsp;⟹&nbsp;&nbsp; p₁ · V₁ = p₂ · V₂</span>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 1a &ndash; Begriffe</div>
+        <p>Erkläre in eigenen Worten, was <em>isotherme Zustandsänderung</em> bedeutet.</p>
+        <div class="answer-lines-2">
+          <div class="answer-line"></div>
+          <div class="answer-line"></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 1b &ndash; Proportionalität</div>
+        <p>Welche mathematische Beziehung besteht zwischen Druck <em>p</em> und Volumen <em>V</em>?
+           Kreuze die richtige Antwort an.</p>
+        <div class="mc-option"><div class="mc-box"></div> <span>p ist direkt proportional zu V &nbsp;(p ~ V)</span></div>
+        <div class="mc-option"><div class="mc-box"></div> <span>p ist umgekehrt proportional zu V &nbsp;(p ~ 1/V)</span></div>
+        <div class="mc-option"><div class="mc-box"></div> <span>p und V sind unabhängig voneinander</span></div>
+        <div class="mc-option"><div class="mc-box"></div> <span>p ist proportional zu V²</span></div>
+      </div>
+    </section>
+
+    <!-- ══ 2. Simulation ══ -->
+    <section>
+      <h2>2 &nbsp;Beobachtungen am Simulator</h2>
+
+      <div class="sim-banner">
+        <span class="icon">💻</span>
+        <div>
+          Öffne den Simulator: <a href="index.html" target="_blank">Boyle-Mariotte Simulator</a>
+          &mdash; stelle den Anfangszustand <strong>p₁ = 1,0 bar, V₁ = 5,0 L</strong> ein.
+        </div>
+      </div>
+
+      <h3>Aufgabe 2a &ndash; Messtabelle</h3>
+      <p>Verändere das Volumen mit dem Schieberegler und notiere die angezeigten Werte.
+         Runde auf zwei Dezimalstellen.</p>
+
+      <div class="tip">
+        Tipp: Der angezeigte Wert &ldquo;p · V&rdquo; sollte bei allen Messungen gleich bleiben!
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Messung</th>
+            <th>Volumen V (L)</th>
+            <th>Druck p (bar)</th>
+            <th>p &middot; V (bar&middot;L)</th>
+            <th>Beobachtung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>1,0</td>
+            <td class="write"></td>
+            <td class="write"></td>
+            <td class="write"></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>2,0</td>
+            <td class="write"></td>
+            <td class="write"></td>
+            <td class="write"></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>5,0</td>
+            <td class="write">1,00</td>
+            <td class="write">5,00</td>
+            <td class="write">Startwert</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>7,5</td>
+            <td class="write"></td>
+            <td class="write"></td>
+            <td class="write"></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>10,0</td>
+            <td class="write"></td>
+            <td class="write"></td>
+            <td class="write"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 2b &ndash; Diagramm beschreiben</div>
+        <p>Beschreibe die Form der Kurve im p-V-Diagramm (Simulator, unterer Bereich).
+           Wie nennt man diese Kurvenform?</p>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 2c &ndash; Pfeile</div>
+        <p>Was symbolisieren die Pfeile im Zylinderbereich des Simulators?
+           Wie verändert sich ihre Anzahl bei kleinerem Volumen?</p>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+    </section>
+
+    <!-- ══ 3. Berechnungen ══ -->
+    <section>
+      <h2>3 &nbsp;Berechnungen</h2>
+
+      <div class="info-box">
+        Vorgehensweise: Gegeben &rarr; Gesucht &rarr; Formel aufstellen &rarr; Einsetzen &rarr; Ergebnis mit Einheit
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 3a</div>
+        <p>
+          Eine Gasmenge hat bei <strong>p₁ = 2,0 bar</strong> ein Volumen von
+          <strong>V₁ = 3,0 L</strong>. Die Temperatur bleibt konstant.
+          Berechne den neuen Druck, wenn das Volumen auf <strong>V₂ = 1,5 L</strong> verringert wird.
+        </p>
+        <div class="calc-box">Rechenweg hier eintragen &hellip;</div>
+        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--muted);">Ergebnis: p₂ = __________ bar</p>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 3b</div>
+        <p>
+          Ein Fahrradreifen enthält Luft bei <strong>p₁ = 4,0 bar</strong> und
+          <strong>V₁ = 2,0 L</strong>. Der Reifen bekommt einen Riss und dehnt sich auf
+          <strong>V₂ = 4,0 L</strong> aus (Temperatur konstant).
+          Welcher Druck herrscht jetzt im Reifen?
+        </p>
+        <div class="calc-box">Rechenweg hier eintragen &hellip;</div>
+        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--muted);">Ergebnis: p₂ = __________ bar</p>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 3c &ndash; Rückwärtsaufgabe</div>
+        <p>
+          Gas liegt bei <strong>p₁ = 1,0 bar</strong> und <strong>V₁ = 8,0 L</strong> vor.
+          Nach einer Kompression beträgt der Druck <strong>p₂ = 4,0 bar</strong>.
+          Bestimme das neue Volumen V₂.
+        </p>
+        <div class="calc-box">Rechenweg hier eintragen &hellip;</div>
+        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--muted);">Ergebnis: V₂ = __________ L</p>
+      </div>
+    </section>
+
+    <!-- ══ 4. Anwendungen ══ -->
+    <section>
+      <h2>4 &nbsp;Anwendungen im Alltag</h2>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 4a &ndash; Fahrradpumpe</div>
+        <p>
+          Erkläre mithilfe des Gesetzes von Boyle-Mariotte, wie eine Fahrradpumpe
+          Luft in den Reifen drückt. Verwende die Begriffe <em>Volumen</em> und <em>Druck</em>.
+        </p>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 4b &ndash; Tauchen</div>
+        <p>
+          Beim Auftauchen aus der Tiefe nimmt der Wasserdruck ab.
+          Erkläre, was mit dem Volumen der Lungen eines Tauchers passiert,
+          wenn er ohne Atemgerät aufsteigt, und warum das gefährlich sein kann.
+        </p>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+    </section>
+
+    <!-- ══ 5. Vertiefung ══ -->
+    <section>
+      <h2>5 &nbsp;Vertiefung (Bonus)</h2>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 5a &ndash; Simulation anpassen</div>
+        <p>
+          Stelle im Simulator einen neuen Anfangszustand ein: <strong>p₁ = 3,0 bar</strong>,
+          <strong>V₁ = 4,0 L</strong>. Notiere den Wert von p·V und überprüfe
+          zwei weitere Messpunkte auf der neuen Isotherme.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>V (L)</th>
+              <th>p (bar) – abgelesen</th>
+              <th>p · V (bar·L)</th>
+              <th>Stimmt überein?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>4,0</td><td class="write">3,00</td><td class="write">12,00</td><td class="write">Startwert</td></tr>
+            <tr><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+            <tr><td class="write"></td><td class="write"></td><td class="write"></td><td class="write"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="task">
+        <div class="task-label">Aufgabe 5b &ndash; Grenzen des Modells</div>
+        <p>
+          Das Gesetz von Boyle-Mariotte gilt für <em>ideale Gase</em>.
+          Nenne eine Bedingung, unter der reale Gase davon abweichen können.
+        </p>
+        <div class="answer-line"></div>
+        <div class="answer-line"></div>
+      </div>
+    </section>
+
+    <!-- ── Print button (screen only) ── -->
+    <div class="no-print" style="text-align:right; margin-top:1rem;">
+      <button onclick="window.print()"
+        style="padding:0.5rem 1.2rem; background:#2563eb; color:#fff; border:none;
+               border-radius:6px; font-size:0.9rem; font-weight:600; cursor:pointer;">
+        Drucken / Als PDF speichern
+      </button>
+    </div>
+
+  </div>
+</body>
+</html>
